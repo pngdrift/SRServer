@@ -28,3 +28,51 @@ message QuestAward {
   repeated CarUpgrade upgrades = 3;
   repeated Item items = 4;
 }
+
+message BaseQuest {
+  enum QuestType {
+    SPECIAL = 0;
+    DAILY = 1;
+  }
+
+  enum QuestHandlerType {
+    REENTER = 0;
+    DEFAULT_RACE = 1;
+    TIME_RACE = 11;
+    RATING_RACE = 12;
+    WIN_RACE = 2;
+    WIN_IN_ROW = 3;
+    LOST_RACE = 4;
+    CHAT_RACE = 19;
+    TOURNAMENT_RACE = 20;
+    UPGRADE_ENGINE = 5;
+    LOGIN = 6;
+    CRAFT_UPGRADE = 16;
+    INAPP_PURCHASE = 17;
+    EXCHANGE = 21;
+    PURCHASE_6000 = 22;
+    DAY = 7;
+    NIGHT = 8;
+    EVENING = 9;
+    MORNING = 10;
+    TIME_7_9 = 18;
+    TIME_12_14 = 13;
+    TIME_18_20 = 14;
+    TIME_21_23 = 15;
+  }
+  enum QuestPostProcessorType {
+    UNKNOWN = 0;
+    FUEL = 1;
+  }
+  int32 id = 1;
+  int32 max_counter = 2;
+  string ico = 3;
+  int32 exp = 4;
+  QuestType type = 5;
+  Money money = 6;
+  repeated QuestHandlerType handlers = 7;
+  repeated QuestPostProcessorType postprocessors = 9;
+  int32 show_time = 10;
+  int32 hide_time = 11;
+  int32 loot_id = 12;
+}

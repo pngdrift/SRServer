@@ -73,3 +73,15 @@ enum UpgradeType {
   NITRO = 62;
   DISK_IMAGE = 63;
 }
+
+enum EngineUpgradeType {
+  NONe = 0;
+  GEARS = 1;
+  EXHAUST = 2;
+  CANDLE = 3;
+  PISTON = 4;
+  ROD = 5;
+  CYLINDER_HEAD = 6;
+  CAMSHAFT = 7;
+  FUEL_PUMP = 8;
+}

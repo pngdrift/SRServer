@@ -2,6 +2,8 @@ syntax = "proto3";
 
 package srserver;
 
+import "race.proto";
+import "track.proto";
 import "userCar.proto";
 import "userInfo.proto";
 
@@ -9,6 +11,29 @@ option go_package = "./pb";
 option java_package = "mobi.sr.common.proto.compiled";
 
 message OnlineMember {
+  enum OnlineMemberType {
+    CLIENT = 0;
+    HOST = 1;
+    TEST = 2;
+    SPECTATOR = 3;
+  }
+  enum MemberLobbyStatus {
+    JOINING = 0;
+    // 1 null
+    WAITING = 2;
+    OFFLINE = 3;
+    READY = 4;
+  }
+  enum MemberRaceStatus {
+    LOADING = 0;
+    LOADED = 1;
+    HEATING = 2;
+    READY_TO_RACE = 3;
+    RACING = 4;
+    ENDED = 5;
+    DISQUALIFICATION = 6;
+    DISCONNECTED = 7;
+  }
   int64 id = 1;
   OnlineMemberType type = 2;
   MemberLobbyStatus lobby_status = 3;
@@ -17,41 +42,34 @@ message OnlineMember {
   UserCar user_car = 6;
 }
 
-enum OnlineMemberType {
-  CLIENT = 0;
-  HOST = 1;
-  TEST = 2;
-  SPECTATOR = 3;
-}
-
-enum MemberLobbyStatus {
-  JOINING = 0;
-  // 1 null
-  WAITING = 2;
-  OFFLINE = 3;
-  READY = 4;
-}
-
-enum MemberRaceStatus {
-  LOADING = 0;
-  LOADED = 1;
-  HEATING = 2;
-  READY_TO_RACE = 3;
-  RACING = 4;
-  ENDED = 5;
-  DISQUALIFICATION = 6;
-  DISCONNECTED = 7;
-}
-
 message Lobby {
+  enum LobbyStatus {
+    OPEN = 0;
+    CLOSED = 1;
+    PRIVATED = 2;
+    EMPTY = 3;
+  }
   int64 id = 1;
   repeated OnlineMember members = 2;
   LobbyStatus status = 3;
 }
 
-enum LobbyStatus {
-  OPEN = 0;
-  CLOSED = 1;
-  PRIVATED = 2;
-  EMPTY = 3;
+message OnlineRaceEventProto {
+  enum RaceEventType {
+    LOADING = 0;
+    HEATING = 1;
+    COUNTDOWN = 2;
+    COUNTDOWN_START = 3;
+    RACE = 4;
+    FINISH = 5;
+    RESULT = 6;
+    BRAKE = 7;
+  }
+
+  int64 raceId = 1;
+  RaceEventType type = 2;
+  Track track = 3;
+  repeated OnlineMember members = 4;
+  float value = 5;
+  RaceAward award = 6;
 }

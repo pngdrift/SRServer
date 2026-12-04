@@ -8,6 +8,13 @@ option go_package = "./pb";
 option java_package = "mobi.sr.common.proto.compiled";
 
 message Track {
+  message BackgroundTrackProto {
+    string name = 1;
+    float offset_factor = 2;
+    float width = 3;
+    float height = 4;
+    float offset = 5;
+  }
   float distanse = 1;
   float brake_distance = 2;
   string ground = 3;
@@ -17,7 +24,7 @@ message Track {
   float ground_friction = 7;
   float ground_step = 8;
   TrackType type = 9;
-  repeated BaseTrackBackground backgrounds = 10;
+  repeated BackgroundTrackProto backgrounds = 10;
   float frequency = 11;
   int32 octave_count = 12;
   float lacunarity = 13;

@@ -52,3 +52,20 @@ message FinishParams {
   int32 user_distance = 9;
   Behavior behavior = 10;
 }
+
+message RaceAward {
+  Money money = 1;
+  int32 exp = 2;
+  repeated CarUpgrade upgrdes = 3;
+  RaceResult result = 4;
+  RaceType type = 5;
+  Enemy enemy = 6;
+  bool is_can_repeat = 7;
+  Money brake_bonus = 8;
+  float user_time = 9;
+  float track_time = 10;
+  float best_time = 11;
+  int32 last_place = 12;
+  int32 current_place = 13;
+  repeated Item items = 14;
+}

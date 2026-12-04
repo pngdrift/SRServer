@@ -8,6 +8,11 @@ option go_package = "./pb";
 option java_package = "mobi.sr.common.proto.compiled";
 
 message CarEvent {
+  enum CarEventType {
+    CONTROL = 0;
+    DATA = 1;
+    EVENT = 2;
+  }
   int64 online_race_id = 1;
   CarEventType type = 2;
   int64 timestamp = 3;
@@ -15,10 +20,4 @@ message CarEvent {
   CarControl control = 5;
   // repeated CarData data = 6;
   WorldEvent event = 7;
-}
-
-enum CarEventType {
-  CONTROL = 0;
-  DATA = 1;
-  EVENT = 2;
 }

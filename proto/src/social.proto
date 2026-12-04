@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package srserver;
+
+option go_package = "./pb";
+option java_package = "mobi.sr.common.proto.compiled";
+
+enum SocialType {
+  GPGS = 0; // Google Play Games Service
+  OK = 1; // Odnoklassniki
+  VK = 2; // VKontakte
+  DEBUG = 3;
+}

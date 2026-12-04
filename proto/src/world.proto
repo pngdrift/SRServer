@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package srserver;
+
+option go_package = "./pb";
+option java_package = "mobi.sr.common.proto.compiled";
+
+message World {
+  int64 time = 1;
+  string zone_id = 2;
+  int64 time_delta = 3;
+}

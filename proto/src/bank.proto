@@ -24,16 +24,16 @@ message ExchangeItem {
 
 message BankItem {
   string item_id = 1;
-  int32 money = 2;
-  int32 gold = 3;
-  int32 bonus = 4;
-  int32 fuel = 5;
-  int32 loot_id = 6;
-  int32 car_id = 7;
+  optional int32 money = 2;
+  optional int32 gold = 3;
+  optional int32 bonus = 4;
+  optional int32 fuel = 5;
+  optional int32 loot_id = 6;
+  optional int32 car_id = 7;
   string price = 8;
   bool special = 9;
-  string date = 10;
-  int32 duration = 11;
+  optional string date = 10;
+  optional int32 duration = 11;
   float revenue = 12;
 }
 

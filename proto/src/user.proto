@@ -7,15 +7,18 @@ import "challenge.proto";
 import "chat.proto";
 import "dyno.proto";
 import "enemy.proto";
+import "fuel.proto";
 import "garage.proto";
 import "inventory.proto";
 import "mail.proto";
 import "money.proto";
 import "paint.proto";
 import "quest.proto";
+import "social.proto";
 import "top.proto";
 import "tournament.proto";
 import "userInfo.proto";
+import "world.proto";
 
 option go_package = "./pb";
 option java_package = "mobi.sr.common.proto.compiled";
@@ -45,13 +48,6 @@ message User {
   UserPaints paints = 22;
 }
 
-enum SocialType {
-  GPGS = 0; // Google Play Games Service
-  OK = 1; // Odnoklassniki
-  VK = 2; // VKontakte
-  DEBUG = 3;
-}
-
 message TimersAndCounters {
   int64 reset_time = 1;
   int32 time_count = 2;
@@ -63,18 +59,6 @@ message TimersAndCounters {
   int32 refuel_count = 8;
   int32 exchange_count = 9;
   int64 exchange_timer = 10;
-}
-
-message World {
-  int64 time = 1;
-  string zone_id = 2;
-  int64 time_delta = 3;
-}
-
-message Fuel {
-  int32 addition = 1;
-  int32 fuel_time = 2;
-  int32 fuel = 3;
 }
 
 message LevelUpAward {

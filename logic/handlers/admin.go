@@ -7,6 +7,8 @@ import (
 	"srserver/logic/mail"
 	"srserver/logic/playermanager"
 	pb "srserver/proto/out"
+
+	"google.golang.org/protobuf/proto"
 )
 
 func AddGameBan(pack *common.Pack, client *clients.Client) {
@@ -56,10 +58,10 @@ func SendSystemMail(pack *common.Pack, client *clients.Client) {
 	} else {
 		response.SetError(true)
 		response.WriteProto(&pb.GameException{
-			ErrorMessage:     "uid incorrect",
-			ErrorDescription: "test",
-			Error:            0,
-			ErrorLevel:       pb.ErrorLevel_INFO,
+			ErrorMessage:     proto.String("uid incorrect"),
+			ErrorDescription: proto.String("test"),
+			Error:            proto.Int32(0),
+			ErrorLevel:       pb.ErrorLevel_INFO.Enum(),
 		})
 	}
 	client.Write(response.ToByteBuff())

@@ -116,18 +116,6 @@ message EngineUpgrade {
   int32 level = 2;
 }
 
-enum EngineUpgradeType {
-  NONe = 0;
-  GEARS = 1;
-  EXHAUST = 2;
-  CANDLE = 3;
-  PISTON = 4;
-  ROD = 5;
-  CYLINDER_HEAD = 6;
-  CAMSHAFT = 7;
-  FUEL_PUMP = 8;
-}
-
 message UpgradeSlot {
   int64 car_id = 1;
   UpgradeType type = 2;

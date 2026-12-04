@@ -13,6 +13,8 @@ import (
 	"srserver/common"
 	"srserver/conf"
 	pb "srserver/proto/out"
+
+	"google.golang.org/protobuf/proto"
 )
 
 type ContentServer struct {
@@ -90,10 +92,10 @@ func (s *ContentServer) processPacket(pack *common.Pack, conn net.Conn) {
 		if err != nil {
 			response.SetError(true)
 			response.WriteProto(&pb.GameException{
-				ErrorMessage:     err.Error(),
-				ErrorDescription: "get_patch_file",
-				Error:            0,
-				ErrorLevel:       pb.ErrorLevel_ERROR,
+				ErrorMessage:     proto.String(err.Error()),
+				ErrorDescription: proto.String("get_patch_file"),
+				Error:            proto.Int32(0),
+				ErrorLevel:       pb.ErrorLevel_ERROR.Enum(),
 			})
 		} else {
 			remainingBytes := len(data) - int(filePosition)

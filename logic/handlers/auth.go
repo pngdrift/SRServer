@@ -8,6 +8,8 @@ import (
 	"srserver/logic/db"
 	"srserver/logic/playermanager"
 	pb "srserver/proto/out"
+
+	"google.golang.org/protobuf/proto"
 )
 
 func CheckVersion(pack *common.Pack, client *clients.Client) {
@@ -36,10 +38,10 @@ func CheckBan(pack *common.Pack, client *clients.Client) {
 		response.WriteLong(0) //uid
 		response.WriteString("You are banned.")
 		response.WriteProto(&pb.GameException{
-			ErrorMessage:     "Ban",
-			ErrorDescription: "BANNED",
-			Error:            0,
-			ErrorLevel:       pb.ErrorLevel_INFO,
+			ErrorMessage:     proto.String("Ban"),
+			ErrorDescription: proto.String("BANNED"),
+			Error:            proto.Int32(0),
+			ErrorLevel:       pb.ErrorLevel_INFO.Enum(),
 		})
 	}
 

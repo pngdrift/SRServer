@@ -538,21 +538,20 @@ func BuildTrack(baseTrack *pb.BaseTrack, zoneId string) *pb.Track {
 	track.FinishLineY1 = baseTrack.FinishLineY1
 	track.FinishLineY2 = baseTrack.FinishLineY2
 
+	dayPostfix := ""
 	if baseTrack.AutoTimesOfDay {
-		dayPostfix := "_" + GetCurrentDayState(zoneId)
+		dayPostfix = "_" + GetCurrentDayState(zoneId)
 		track.Ground = baseTrack.GetGround() + dayPostfix
-		track.Backgrounds = make([]*pb.BaseTrackBackground, len(baseTrack.Backgrounds))
-		for i, background := range baseTrack.Backgrounds {
-			track.Backgrounds[i] = &pb.BaseTrackBackground{
-				Name:         background.Name + dayPostfix,
-				OffsetFactor: background.OffsetFactor,
-				Width:        background.Width,
-				Height:       background.Height,
-				Offset:       background.Offset,
-			}
+	}
+	track.Backgrounds = make([]*pb.Track_BackgroundTrackProto, len(baseTrack.Backgrounds))
+	for i, background := range baseTrack.Backgrounds {
+		track.Backgrounds[i] = &pb.Track_BackgroundTrackProto{
+			Name:         background.Name + dayPostfix,
+			OffsetFactor: background.OffsetFactor,
+			Width:        background.Width,
+			Height:       background.Height,
+			Offset:       background.Offset,
 		}
-	} else {
-		track.Backgrounds = baseTrack.Backgrounds
 	}
 	return track
 }

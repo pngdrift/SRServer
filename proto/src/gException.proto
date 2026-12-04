@@ -6,10 +6,10 @@ option go_package = "./pb";
 option java_package = "mobi.sr.common.proto.compiled";
 
 message GameException {
-  string error_message = 1;
-  string error_description = 2;
-  int32 error = 3;
-  ErrorLevel error_level = 4;
+  optional string error_message = 1;
+  optional string error_description = 2;
+  optional int32 error = 3;
+  optional ErrorLevel error_level = 4;
 }
 
 enum ErrorLevel {

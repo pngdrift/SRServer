@@ -7,6 +7,8 @@ import (
 	"srserver/logic/utils"
 	pb "srserver/proto/out"
 	"strconv"
+
+	"google.golang.org/protobuf/proto"
 )
 
 func SaveCurrentPaint(pack *common.Pack, client *clients.Client) {
@@ -93,7 +95,7 @@ func ObtainPaint(pack *common.Pack, client *clients.Client) {
 	response := common.NewResponse(pack)
 	response.SetError(true)
 	response.WriteProto(&pb.GameException{
-		ErrorMessage: "Not implemented",
+		ErrorMessage: proto.String("Not implemented"),
 	})
 	client.Write(response.ToByteBuff())
 	log.Println("ObtainPaint", paintId)

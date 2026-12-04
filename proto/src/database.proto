@@ -5,6 +5,7 @@ package srserver;
 import "base.proto";
 
 option go_package = "./pb";
+option java_package = "mobi.sr.common.proto.compiled";
 
 message Database {
   CarDatabase car_database = 1;

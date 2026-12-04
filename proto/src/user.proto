@@ -18,6 +18,7 @@ import "tournament.proto";
 import "userInfo.proto";
 
 option go_package = "./pb";
+option java_package = "mobi.sr.common.proto.compiled";
 
 message User {
   int64 id = 1;

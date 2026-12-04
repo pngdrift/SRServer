@@ -7,6 +7,7 @@ import "item.proto";
 import "money.proto";
 
 option go_package = "./pb";
+option java_package = "mobi.sr.common.proto.compiled";
 
 message UserQuests {
   repeated Quest quests = 1;

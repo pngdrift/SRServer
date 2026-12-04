@@ -9,6 +9,7 @@ import "userCar.proto";
 import "userInfo.proto";
 
 option go_package = "./pb";
+option java_package = "mobi.sr.common.proto.compiled";
 
 message UserEnemies {
   int64 car_id = 1;

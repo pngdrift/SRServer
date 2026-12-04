@@ -6,6 +6,7 @@ import "userCar.proto";
 import "userInfo.proto";
 
 option go_package = "./pb";
+option java_package = "mobi.sr.common.proto.compiled";
 
 message TopItem {
   int64 id = 1;

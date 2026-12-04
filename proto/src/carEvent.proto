@@ -5,6 +5,7 @@ package srserver;
 import "carDataContainer.proto";
 
 option go_package = "./pb";
+option java_package = "mobi.sr.common.proto.compiled";
 
 message CarEvent {
   int64 online_race_id = 1;

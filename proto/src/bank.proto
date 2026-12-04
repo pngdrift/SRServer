@@ -5,6 +5,7 @@ package srserver;
 import "money.proto";
 
 option go_package = "./pb";
+option java_package = "mobi.sr.common.proto.compiled";
 
 message AndroidBankItem {
   string item_id = 1;

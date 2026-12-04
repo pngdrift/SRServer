@@ -13,10 +13,10 @@ option go_package = "./pb";
 message BaseBrake {
   BaseUpgrade base = 1;
   float radius = 2;
-  float supportWidth = 3;
+  float support_width = 3;
   string type = 4;
   string image = 6;
-  string supportImage = 7;
+  string support_image = 7;
 }
 
 enum BrakeType {
@@ -27,7 +27,7 @@ enum BrakeType {
 message BaseECU {
   BaseUpgrade base = 1;
   repeated string classes = 2;
-  bool fuelConfig = 3;
+  bool fuel_config = 3;
   float rpm = 4;
 }
 
@@ -43,8 +43,8 @@ message CamshaftSwapPoint {
 
 message BaseCamshaft {
   BaseUpgrade base = 1;
-  repeated CamshaftPoint camshaftPoints = 2;
-  repeated CamshaftSwapPoint camshaftSwapPoints = 3;
+  repeated CamshaftPoint camshaft_points = 2;
+  repeated CamshaftSwapPoint camshaft_swap_points = 3;
   repeated string classes = 4;
 }
 
@@ -62,12 +62,12 @@ message BaseExhaust {
   BaseUpgrade base = 1;
   string type = 2;
   float torque = 3;
-  repeated ExhaustPoint exhaustPoints = 4;
+  repeated ExhaustPoint exhaust_points = 4;
   repeated string classes = 5;
   string image = 6;
-  int32 soundType = 7;
+  int32 sound_type = 7;
 
-  int32 mufflerId = 1000; // for new versions
+  int32 muffler_id = 1000; // for new versions
 }
 
 // message BaseIntake {
@@ -83,11 +83,11 @@ message BaseExhaust {
 message BaseIntake {
   BaseUpgrade base = 1;
   string type = 2;
-  float boostMultipler = 3;
-  float startRpm = 4;
+  float boost_multipler = 3;
+  float start_rpm = 4;
   string image = 5;
-  IntakeType chargerOrTurbo = 6;
-  float endRpm = 7;
+  IntakeType charger_or_turbo = 6;
+  float end_rpm = 7;
 }
 
 enum IntakeType {
@@ -105,8 +105,8 @@ message EnginePoint {
 message BaseEngine {
   BaseUpgrade base = 1;
   float volume = 2;
-  float cutOffRpm = 3;
-  repeated EnginePoint dynoPoints = 4;
+  float cut_off_rpm = 3;
+  repeated EnginePoint dyno_points = 4;
 }
 
 message BaseTools {
@@ -116,16 +116,16 @@ message BaseTools {
 
 message BaseBlueprint {
   BaseItem base = 1;
-  UpgradeType upgradeType = 2;
+  UpgradeType upgrade_type = 2;
   UpgradeGrade grade = 3;
 }
 
 message BaseItem {
-  int32 baseId = 1;
+  int32 base_id = 1;
   ItemType type = 2;
   Money price = 3;
   string icon = 4;
-  int32 shopIndex = 5;
+  int32 shop_index = 5;
 }
 
 enum TrackType {
@@ -138,48 +138,48 @@ enum TrackType {
 
 message BaseTrackBackground {
   string name = 1;
-  float offsetFactor = 2;
+  float offset_factor = 2;
   float width = 3;
   float height = 4;
   float offset = 5;
 }
 
 message BaseTrack {
-  int32 baseId = 1;
+  int32 base_id = 1;
   string ground = 2;
-  float groundWidth = 3;
-  float groundHeight = 4;
-  float groundOffset = 5;
-  float groundFriction = 6;
-  float groundStep = 7;
+  float ground_width = 3;
+  float ground_height = 4;
+  float ground_offset = 5;
+  float ground_friction = 6;
+  float ground_step = 7;
   TrackType type = 8;
   repeated BaseTrackBackground backgrounds = 9;
   float frequency = 10;
-  int32 octaveCount = 11;
+  int32 octave_count = 11;
   float lacunarity = 12;
   float persistence = 13;
-  bool autoTimesOfDay = 14;
-  float finishLineY1 = 15;
-  float finishLineY2 = 16;
+  bool auto_times_of_day = 14;
+  float finish_line_y1 = 15;
+  float finish_line_y2 = 16;
 }
 
 message BaseChallengeTrack {
-  int32 baseId = 1;
-  int32 challengeId = 2;
-  int32 trackId = 3;
+  int32 base_id = 1;
+  int32 challenge_id = 2;
+  int32 track_id = 3;
   float time = 4;
   int32 level = 5;
   Money award = 6;
-  int32 lootId = 7;
+  int32 loot_id = 7;
   int32 distance = 8;
   string image = 9;
 }
 
 message BaseChallenge {
-  int32 baseId = 1;
+  int32 base_id = 1;
   int32 day = 2;
   repeated string classes = 3;
-  DriveType driveType = 4;
+  DriveType drive_type = 4;
   string image = 5;
 }
 
@@ -192,55 +192,55 @@ enum DriveType {
 
 message BaseDifferential {
   BaseUpgrade base = 1;
-  float driveTraction = 2;
+  float drive_traction = 2;
   // repeated string classes = 3;//check
-  bool driveChange = 3;
+  bool drive_change = 3;
 }
 
 message LootList {
   int32 id = 1;
-  repeated BaseLoot loot = 2;
+  repeated BaseLoot loots = 2;
 }
 
 message BaseLoot {
-  int32 baseId = 1;
-  string upgradeType = 2;
-  string itemType = 3;
+  int32 base_id = 1;
+  string upgrade_type = 2;
+  string item_type = 3;
   float chance = 4;
-  int32 maxCount = 5;
-  int32 groupID = 6;
-  int32 inventoryLimit = 7;
+  int32 max_count = 5;
+  int32 group_id = 6;
+  int32 inventory_limit = 7;
 }
 
 message BaseTournament {
   int32 id = 1;
   RaceType type = 2;
-  int32 monthNumber = 3;
-  int32 dayOfMonth = 4;
-  int32 dayOfWeek = 5;
-  int32 hourOfDay = 6;
+  int32 month_number = 3;
+  int32 day_of_month = 4;
+  int32 day_of_week = 5;
+  int32 hour_of_day = 6;
   int32 minutes = 7;
   int32 duration = 8;
-  int32 tryesCount = 9;
-  int32 tryeCost = 10;
-  repeated string carClass = 11;
-  Money firstPlaceAward = 12;
-  Money secondPlaceAward = 13;
-  Money thirdPlaceAward = 14;
-  Money topPlaceAward = 15;
-  int32 firstPlaceItems = 16;
-  int32 secondsPlaceItems = 17;
-  int32 thirdPlaceItems = 18;
-  int32 fuelToRace = 19;
-  int32 trackSize = 20;
+  int32 tryes_count = 9;
+  int32 trye_cost = 10;
+  repeated string car_class = 11;
+  Money first_place_award = 12;
+  Money second_place_award = 13;
+  Money third_place_award = 14;
+  Money top_place_award = 15;
+  int32 first_place_items = 16;
+  int32 seconds_place_items = 17;
+  int32 third_place_items = 18;
+  int32 fuel_to_race = 19;
+  int32 track_size = 20;
   int32 hpt = 21;
 }
 
 message BaseColor {
-  int32 baseId = 1;
+  int32 base_id = 1;
   Money price = 2;
   ColorType type = 4;
-  int32 shopIndex = 5;
+  int32 shop_index = 5;
   repeated ColorItem colors = 7;
 }
 
@@ -254,29 +254,29 @@ message ColorItem {
   float delta = 2;
 }
 message GearPoint {
-  int32 gearNumber = 1;
-  float gearValue = 2;
+  int32 gear_number = 1;
+  float gear_value = 2;
 }
 
 message BaseTransmission {
   BaseUpgrade base = 1;
   repeated GearPoint gears = 2;
-  float mainGear = 3;
-  float shiftSpeed = 4;
+  float main_gear = 3;
+  float shift_speed = 4;
 }
 
 message BaseQuest {
   int32 id = 1;
-  int32 maxCounter = 2;
+  int32 max_counter = 2;
   string ico = 3;
   int32 exp = 4;
   QuestType type = 5;
   Money money = 6;
   repeated QuestHandlerType handlers = 7;
   repeated QuestPostProcessorType postprocessors = 9;
-  int32 showTime = 10;
-  int32 hideTime = 11;
-  int32 lootId = 12;
+  int32 show_time = 10;
+  int32 hide_time = 11;
+  int32 loot_id = 12;
 }
 
 enum QuestType {
@@ -316,49 +316,49 @@ enum QuestPostProcessorType {
 }
 
 message BaseDecal {
-  int32 baseId = 1;
-  bool isPainted = 2;
-  bool isScaling = 3;
+  int32 base_id = 1;
+  bool is_painted = 2;
+  bool is_scaling = 3;
   Money price = 4;
   string image = 5;
   string icon = 6;
-  float minScale = 7;
-  float maxScale = 8;
-  int32 shopIndex = 9;
-  bool isMirror = 10;
+  float min_scale = 7;
+  float max_scale = 8;
+  int32 shop_index = 9;
+  bool is_mirror = 10;
   int32 type = 11;
 }
 
 message BaseTurbo2 {
   BaseUpgrade base = 1;
   float psi = 2;
-  float startRpm = 3;
-  float endRpm = 4;
+  float start_rpm = 3;
+  float end_rpm = 4;
 }
 
 message BaseTurbo1 {
   BaseUpgrade base = 1;
   float psi = 2;
-  float startRpm = 3;
-  float endRpm = 4;
+  float start_rpm = 3;
+  float end_rpm = 4;
 }
 
 message BaseTuning {
   BaseUpgrade base = 1;
   string type = 2;
-  int32 baseCarId = 3;
+  int32 base_car_id = 3;
   string image = 4;
-  bool isPainting = 5;
-  float tuningClirence = 6;
-  bool isShowIntercooler = 7;
+  bool is_painting = 5;
+  float tuning_clirence = 6;
+  bool is_show_intercooler = 7;
 }
 
 message BaseParts {
   BaseUpgrade base = 1;
   string type = 2;
-  float rimSize = 3;
-  float rimRazval = 4;
-  float weightDelta = 5;
+  float rim_size = 3;
+  float rim_razval = 4;
+  float weight_delta = 5;
 }
 
 message BaseBrakePad {
@@ -374,8 +374,8 @@ message BasePneumo {
 message BaseSuspension {
   BaseUpgrade base = 1;
   float damping = 2;
-  string cylinderImage = 3;
-  string pistonImage = 4;
+  string cylinder_image = 3;
+  string piston_image = 4;
 }
 
 message BaseSpring {
@@ -391,13 +391,13 @@ message BaseDisk {
 }
 
 message BaseUpgrade {
-  int32 baseId = 1;
+  int32 base_id = 1;
   float weight = 2;
   float min = 3;
   float max = 4;
   Money price = 5;
   string icon = 6;
-  int32 shopIndex = 7;
+  int32 shop_index = 7;
   UpgradeGrade grade = 8;
   float control = 9;
   int32 level = 10;
@@ -410,47 +410,47 @@ message BaseTires {
   float side = 4;
   float friction = 5;
   string image = 6;
-  float frictionCoefficient = 7;
-  float temperatureCoefficient = 8;
+  float friction_coefficient = 7;
+  float temperature_coefficient = 8;
   int32 color = 9;
 }
 
 message BaseCar {
-  float chassisWidth = 1;
-  float arcRadius = 2;
-  float carMass = 3;
-  float massClierence = 4;
-  float massBalance = 5;
+  float chassis_width = 1;
+  float arc_radius = 2;
+  float car_mass = 3;
+  float mass_clierence = 4;
+  float mass_balance = 5;
   float clirence = 6;
-  float brakeTraction = 7;
-  float driveTraction = 8;
-  int32 diskBaseId = 13;
-  int32 tiresBaseId = 14;
-  int32 frontSuspensionBaseId = 15;
-  int32 frontSpringBaseId = 16;
-  int32 frontBrakeBaseId = 17;
-  int32 rearSuspensionBaseId = 18;
-  int32 rearSpringBaseId = 19;
-  int32 rearBrakeBaseId = 20;
+  float brake_traction = 7;
+  float drive_traction = 8;
+  int32 disk_base_id = 13;
+  int32 tires_base_id = 14;
+  int32 front_suspension_base_id = 15;
+  int32 front_spring_base_id = 16;
+  int32 front_brake_base_id = 17;
+  int32 rear_suspension_base_id = 18;
+  int32 rear_spring_base_id = 19;
+  int32 rear_brake_base_id = 20;
   string image = 21;
-  int32 baseId = 27;
+  int32 base_id = 27;
   Money price = 28;
   int32 level = 29;
-  string carClass = 30;
-  int32 shopIndex = 31;
-  int32 baseColor = 32;
-  int32 rearBumperBaseId = 34;
-  int32 centerBumperBaseId = 35;
-  int32 frontBumperBaseId = 36;
-  int32 engineBaseId = 37;
+  string car_class = 30;
+  int32 shop_index = 31;
+  int32 base_color = 32;
+  int32 rear_bumper_base_id = 34;
+  int32 center_bumper_base_id = 35;
+  int32 front_bumper_base_id = 36;
+  int32 engine_base_id = 37;
   float cx = 38;
   float square = 39;
-  SupportAlign frontSupportAlign = 40;
-  SupportAlign rearSupportAlign = 41;
-  int32 transmissionBaseId = 42;
-  int32 maxDiskSize = 43;
-  float carMassDelta = 44;
-  float gripBonus = 45;
+  SupportAlign front_support_align = 40;
+  SupportAlign rear_support_align = 41;
+  int32 transmission_base_id = 42;
+  int32 max_disk_size = 43;
+  float car_mass_delta = 44;
+  float grip_bonus = 45;
 }
 
 enum SupportAlign {
@@ -460,5 +460,5 @@ enum SupportAlign {
 
 message BaseRadiator {
   BaseUpgrade base = 1;
-  float coolingRatio = 2;
+  float cooling_ratio = 2;
 }

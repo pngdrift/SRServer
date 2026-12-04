@@ -17,23 +17,23 @@ message TopItem {
 }
 
 message Top {
-  repeated TopItem pointsTop = 1;
-  repeated TopItem ratingTop = 2;
+  repeated TopItem points_top = 1;
+  repeated TopItem rating_top = 2;
   int32 place = 3;
   int32 rating = 4;
-  int32 minRating = 5;
-  int32 maxRating = 6;
-  repeated TopItem timeTop = 7;
-  repeated TopItem timeTopA = 8;
-  repeated TopItem timeTopB = 9;
-  repeated TopItem timeTopC = 10;
-  repeated TopItem timeTopD = 11;
-  repeated TopItem timeTopE = 12;
-  repeated TopItem timeTopF = 13;
-  repeated TopItem timeTopG = 14;
-  repeated TopItem timeTopH = 15;
-  repeated TopItem timeTopI = 16;
-  repeated TopItem timeTopJ = 17;
-  repeated TopItem timeTopK = 18;
-  repeated TopItem timeTopL = 19;
+  int32 min_rating = 5;
+  int32 max_rating = 6;
+  repeated TopItem time_top = 7;
+  repeated TopItem time_top_a = 8;
+  repeated TopItem time_top_b = 9;
+  repeated TopItem time_top_c = 10;
+  repeated TopItem time_top_d = 11;
+  repeated TopItem time_top_e = 12;
+  repeated TopItem time_top_f = 13;
+  repeated TopItem time_top_g = 14;
+  repeated TopItem time_top_h = 15;
+  repeated TopItem time_top_i = 16;
+  repeated TopItem time_top_j = 17;
+  repeated TopItem time_top_k = 18;
+  repeated TopItem time_top_l = 19;
 }

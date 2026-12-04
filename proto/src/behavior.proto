@@ -5,12 +5,12 @@ package srserver;
 option go_package = "./pb";
 
 message Behavior {
-  float tiresHeat = 1;
-  int32 transmissionType = 2;
+  float tires_heat = 1;
+  int32 transmission_type = 2;
   repeated RaceEventItem events = 3;
-  float frontTiresHeat = 4;
-  float rearTiresHeat = 5;
-  int32 startRpm = 6;
+  float front_tires_heat = 4;
+  float rear_tires_heat = 5;
+  int32 start_rpm = 6;
 }
 
 message RaceEventItem {

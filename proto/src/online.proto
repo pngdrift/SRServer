@@ -10,10 +10,10 @@ option go_package = "./pb";
 message OnlineMember {
   int64 id = 1;
   OnlineMemberType type = 2;
-  MemberLobbyStatus lobbyStatus = 3;
-  MemberRaceStatus raceStatus = 4;
-  UserInfo userInfo = 5;
-  UserCar userCar = 6;
+  MemberLobbyStatus lobby_status = 3;
+  MemberRaceStatus race_status = 4;
+  UserInfo user_info = 5;
+  UserCar user_car = 6;
 }
 
 enum OnlineMemberType {

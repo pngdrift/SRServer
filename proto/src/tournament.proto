@@ -12,28 +12,28 @@ import "userInfo.proto";
 option go_package = "./pb";
 
 message UserTournaments {
-  repeated UserTournament activeTournaments = 1;
-  repeated Tournament finishedTournaments = 2;
+  repeated UserTournament active_tournaments = 1;
+  repeated Tournament finished_tournaments = 2;
 }
 
 message UserTournament {
-  int64 tournamentId = 1;
-  int32 tryesLeft = 2;
+  int64 tournament_id = 1;
+  int32 tryes_left = 2;
   int32 points = 3;
   Enemy enemy = 4;
-  bool isLost = 5;
+  bool is_lost = 5;
   Tournament tournament = 6;
-  bool isRegistered = 7;
+  bool is_registered = 7;
 }
 
 message Tournament {
   int64 id = 1;
-  int32 baseId = 2;
+  int32 base_id = 2;
   TournamentStatus status = 3;
-  int64 taskTime = 4;
-  repeated TournamentTopItem top = 5;
+  int64 task_time = 4;
+  repeated TournamentTopItem tops = 5;
   string name = 6;
-  int64 endTime = 7;
+  int64 end_time = 7;
 }
 
 message TournamentTopItem {

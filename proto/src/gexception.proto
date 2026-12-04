@@ -5,10 +5,10 @@ package srserver;
 option go_package = "./pb";
 
 message GameException {
-  string errorMessage = 1;
-  string errorDescription = 2;
+  string error_message = 1;
+  string error_description = 2;
   int32 error = 3;
-  ErrorLevel errorLevel = 4;
+  ErrorLevel error_level = 4;
 }
 
 enum ErrorLevel {

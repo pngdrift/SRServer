@@ -7,22 +7,22 @@ option go_package = "./pb";
 message Money {
   int32 money = 1;
   int32 gold = 2;
-  int32 tournamentPoints = 3;
-  int32 topPoints = 4;
-  int32 upgradePoints = 5;
+  int32 tournament_points = 3;
+  int32 top_points = 4;
+  int32 upgrade_points = 5;
 }
 
 message Wallet {
   int64 id = 1;
-  repeated Transaction commonLog = 2;
-  repeated Transaction bankLog = 3;
+  repeated Transaction common_log = 2;
+  repeated Transaction bank_log = 3;
 }
 
 message Transaction {
   int64 id = 1;
   TransactionType type = 2;
-  Money moneyBefore = 3;
-  Money moneyAfter = 4;
+  Money money_before = 3;
+  Money money_after = 4;
   int32 method = 5;
   string description = 6;
   int64 time = 7;

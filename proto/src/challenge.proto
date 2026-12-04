@@ -9,15 +9,15 @@ message Challenges {
 }
 
 message ChallengeItem {
-  int32 baseId = 1;
+  int32 base_id = 1;
   repeated ChallengeTrack tracks = 2;
   int32 counter = 3;
   int64 timer = 4;
-  int64 resetTimer = 5;
+  int64 reset_timer = 5;
 }
 
 message ChallengeTrack {
-  int32 baseId = 1;
-  int64 carId = 2;
-  float bestTime = 3;
+  int32 base_id = 1;
+  int64 car_id = 2;
+  float best_time = 3;
 }

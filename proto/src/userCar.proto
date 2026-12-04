@@ -11,68 +11,68 @@ option go_package = "./pb";
 
 message UserCar {
   int64 id = 1;
-  int32 baseId = 2;
+  int32 base_id = 2;
   int32 odometr = 3;
-  int32 accumulatorDistance = 4;
-  int32 oilDistance = 5;
-  int32 brakeDistance = 6;
-  int32 engineDistance = 7;
-  float accumulatorBonus = 8;
-  float oilBonus = 9;
-  float brakeBonus = 10;
-  float engineBonus = 11;
-  UpgradeSlot hoodSlot = 12;
-  UpgradeSlot trunkSlot = 13;
-  UpgradeSlot roofSlot = 14;
-  UpgradeSlot wheelSlot = 15;
-  UpgradeSlot frameSlot = 16;
-  UpgradeSlot pneumoSlot = 17;
-  UpgradeSlot diskSlot = 18;
-  UpgradeSlot tiresSlot = 19;
-  UpgradeSlot frontSuspensionSlot = 20;
-  UpgradeSlot frontSpringSlot = 21;
-  UpgradeSlot frontBrakeSlot = 22;
-  UpgradeSlot frontBrakePadSlot = 23;
-  UpgradeSlot rearSuspensionSlot = 24;
-  UpgradeSlot rearSpringSlot = 25;
-  UpgradeSlot rearBrakeSlot = 26;
-  UpgradeSlot rearBrakePadSlot = 27;
-  repeated EngineUpgrade engineUpgrades = 28;
+  int32 accumulator_distance = 4;
+  int32 oil_distance = 5;
+  int32 brake_distance = 6;
+  int32 engine_distance = 7;
+  float accumulator_bonus = 8;
+  float oil_bonus = 9;
+  float brake_bonus = 10;
+  float engine_bonus = 11;
+  UpgradeSlot hood_slot = 12;
+  UpgradeSlot trunk_slot = 13;
+  UpgradeSlot roof_slot = 14;
+  UpgradeSlot wheel_slot = 15;
+  UpgradeSlot frame_slot = 16;
+  UpgradeSlot pneumo_slot = 17;
+  UpgradeSlot disk_slot = 18;
+  UpgradeSlot tires_slot = 19;
+  UpgradeSlot front_suspension_slot = 20;
+  UpgradeSlot front_spring_slot = 21;
+  UpgradeSlot front_brake_slot = 22;
+  UpgradeSlot front_brake_pad_slot = 23;
+  UpgradeSlot rear_suspension_slot = 24;
+  UpgradeSlot rear_spring_slot = 25;
+  UpgradeSlot rear_brake_slot = 26;
+  UpgradeSlot rear_brake_pad_slot = 27;
+  repeated EngineUpgrade engine_upgrades = 28;
   Paint paint = 29;
-  UpgradeSlot frontBumperSlot = 30;
-  UpgradeSlot rearBumperSlot = 31;
-  UpgradeSlot centerBumperSlot = 32;
+  UpgradeSlot front_bumper_slot = 30;
+  UpgradeSlot rear_bumper_slot = 31;
+  UpgradeSlot center_bumper_slot = 32;
   float dirtiness = 33;
   CarNumber number = 34;
   CarSettings settings = 35;
-  UpgradeSlot spoilerSlot = 36;
-  UpgradeSlot turbo1Slot = 37;
-  UpgradeSlot turbo2Slot = 38;
-  UpgradeSlot neonSlot = 39;
-  UpgradeSlot headlightSlot = 40;
-  UpgradeSlot neonDiskSlot = 41;
-  UpgradeSlot transmissionSlot = 42;
-  float frontWheelX = 43;
-  float frontWheelY = 44;
-  float rearWheelX = 45;
-  float rearWheelY = 46;
-  UpgradeSlot differentialSlot = 47;
-  UpgradeSlot engineSlot = 48;
-  UpgradeSlot frontDiskSlot = 49;
-  UpgradeSlot frontTiresSlot = 50;
+  UpgradeSlot spoiler_slot = 36;
+  UpgradeSlot turbo1_slot = 37;
+  UpgradeSlot turbo2_slot = 38;
+  UpgradeSlot neon_slot = 39;
+  UpgradeSlot headlight_slot = 40;
+  UpgradeSlot neon_disk_slot = 41;
+  UpgradeSlot transmission_slot = 42;
+  float front_wheel_x = 43;
+  float front_wheel_y = 44;
+  float rear_wheel_x = 45;
+  float rear_wheel_y = 46;
+  UpgradeSlot differential_slot = 47;
+  UpgradeSlot engine_slot = 48;
+  UpgradeSlot front_disk_slot = 49;
+  UpgradeSlot front_tires_slot = 50;
   float time402 = 51;
-  UpgradeSlot frontWheelSlot = 52;
-  UpgradeSlot airFilterSlot = 53;
-  UpgradeSlot intercoolerSlot = 54;
-  UpgradeSlot pipeSlot = 55;
-  UpgradeSlot intakeMainfoldSlot = 56;
-  UpgradeSlot exhaustMainfoldSlot = 57;
-  UpgradeSlot exhaustOutletSlot = 58;
-  UpgradeSlot exhaustMufflerSlot = 59;
-  UpgradeSlot westgateSlot = 60;
-  UpgradeSlot timingGearSlot = 61;
-  UpgradeSlot camshaftSlot = 62;
-  UpgradeSlot ecuSlot = 63;
+  UpgradeSlot front_wheel_slot = 52;
+  UpgradeSlot air_filter_slot = 53;
+  UpgradeSlot intercooler_slot = 54;
+  UpgradeSlot pipe_slot = 55;
+  UpgradeSlot intake_mainfold_slot = 56;
+  UpgradeSlot exhaust_mainfold_slot = 57;
+  UpgradeSlot exhaust_outlet_slot = 58;
+  UpgradeSlot exhaust_muffler_slot = 59;
+  UpgradeSlot westgate_slot = 60;
+  UpgradeSlot timing_gear_slot = 61;
+  UpgradeSlot camshaft_slot = 62;
+  UpgradeSlot ecu_slot = 63;
 
   // Server only
   Behavior behavior = 1000;
@@ -80,34 +80,34 @@ message UserCar {
 
 message CarSettings {
   repeated Setting settings = 1;
-  repeated GearSetting gearSettings = 2;
-  float mufflerOffsetX = 3;
-  float mufflerOffsetY = 4;
-  int32 yellowZoneRpm = 5;
-  int32 greenZoneRpm = 6;
-  int32 redZoneRpm = 7;
+  repeated GearSetting gear_settings = 2;
+  float muffler_offset_x = 3;
+  float muffler_offset_y = 4;
+  int32 yellow_zone_rpm = 5;
+  int32 green_zone_rpm = 6;
+  int32 red_zone_rpm = 7;
 }
 
 message GearSetting {
-  int32 gearNumber = 1;
-  float gearValue = 2;
+  int32 gear_number = 1;
+  float gear_value = 2;
 }
 
 message Setting {
   int32 id = 1;
-  bool isActive = 2;
-  float frontSpring = 3;
-  float frontSuspension = 4;
-  float rearSpring = 5;
-  float rearSuspension = 6;
+  bool is_active = 2;
+  float front_spring = 3;
+  float front_suspension = 4;
+  float rear_spring = 5;
+  float rear_suspension = 6;
   float clirence = 7;
 }
 
 message CarNumber {
-  int64 carId = 1;
+  int64 car_id = 1;
   int32 region = 2;
   int32 number = 3;
-  bool isTransit = 4;
+  bool is_transit = 4;
 }
 
 message EngineUpgrade {
@@ -128,17 +128,17 @@ enum EngineUpgradeType {
 }
 
 message UpgradeSlot {
-  int64 carId = 1;
+  int64 car_id = 1;
   UpgradeType type = 2;
   CarUpgrade upgrade = 3;
 }
 
 message GearSetManager {
-  int32 gearSetNumber = 1;
-  repeated GearSet gearSet = 2;
+  int32 gear_set_number = 1;
+  repeated GearSet gear_sets = 2;
 }
 
 message GearSet {
-  repeated GearSetting gearSettings = 1;
-  bool isConfigured = 2;
+  repeated GearSetting gear_settings = 1;
+  bool is_configured = 2;
 }

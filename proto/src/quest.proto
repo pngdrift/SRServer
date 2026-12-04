@@ -13,10 +13,10 @@ message UserQuests {
 }
 
 message Quest {
-  int32 baseId = 1;
-  bool isFinished = 2;
+  int32 base_id = 1;
+  bool is_finished = 2;
   int32 counter = 3;
-  int64 saveTime = 4;
+  int64 save_time = 4;
   string name = 5;
   string desc = 6;
 }

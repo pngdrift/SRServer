@@ -11,7 +11,7 @@ import "userInfo.proto";
 option go_package = "./pb";
 
 message UserEnemies {
-  int64 carId = 1;
+  int64 car_id = 1;
   repeated Enemy list = 2;
 }
 
@@ -20,18 +20,18 @@ message Enemy {
   UserInfo info = 2;
   UserCar car = 3;
   RaceType type = 4;
-  EnemyType enemyType = 5;
+  EnemyType enemy_type = 5;
   Behavior behavior = 6;
 }
 
 message EnemyType {
-  int32 raceCount = 1;
+  int32 race_count = 1;
   repeated RaceResult races = 2;
   repeated CarUpgrade loot = 3;
-  int32 placeInTop = 4;
+  int32 place_in_top = 4;
 }
 
 message PointsEnemies {
   repeated Enemy list = 1;
-  bool isNeedUpdate = 2;
+  bool is_need_update = 2;
 }

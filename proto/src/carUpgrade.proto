@@ -9,10 +9,10 @@ option go_package = "./pb";
 
 message CarUpgrade {
   int64 id = 1;
-  int64 carId = 2;
+  int64 car_id = 2;
   float current = 3;
-  int32 baseId = 4;
+  int32 base_id = 4;
   UpgradeType type = 5;
-  bool isPacked = 6;
+  bool is_packed = 6;
   UpgradeGrade grade = 7;
 }

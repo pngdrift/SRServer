@@ -7,6 +7,6 @@ import "userCar.proto";
 option go_package = "./pb";
 
 message Garage {
-  int64 currentId = 1;
+  int64 current_id = 1;
   repeated UserCar cars = 2;
 }

@@ -35,11 +35,11 @@ message User {
   Chat chat = 13;
   UserTournaments tournaments = 14;
   Top top = 15;
-  int64 dailyBonusTime = 16;
-  PointsEnemies pointsEnemies = 17;
-  TimersAndCounters timersAndCounters = 18;
+  int64 daily_bonus_time = 16;
+  PointsEnemies points_enemies = 17;
+  TimersAndCounters timers_and_counters = 18;
   Challenges challenges = 19;
-  SocialType socialType = 20;
+  SocialType social_type = 20;
   Dyno dyno = 21;
   UserPaints paints = 22;
 }
@@ -52,27 +52,27 @@ enum SocialType {
 }
 
 message TimersAndCounters {
-  int64 resetTime = 1;
-  int32 timeCount = 2;
-  int64 timeTimer = 3;
-  int32 ratingCount = 4;
-  int64 ratingTimer = 5;
-  int32 challengeCount = 6;
-  int64 challengeTimer = 7;
-  int32 refuelCount = 8;
-  int32 exchangeCount = 9;
-  int64 exchangeTimer = 10;
+  int64 reset_time = 1;
+  int32 time_count = 2;
+  int64 time_timer = 3;
+  int32 rating_count = 4;
+  int64 rating_timer = 5;
+  int32 challenge_count = 6;
+  int64 challenge_timer = 7;
+  int32 refuel_count = 8;
+  int32 exchange_count = 9;
+  int64 exchange_timer = 10;
 }
 
 message World {
   int64 time = 1;
-  string zoneId = 2;
-  int64 timeDelta = 3;
+  string zone_id = 2;
+  int64 time_delta = 3;
 }
 
 message Fuel {
   int32 addition = 1;
-  int32 fuelTime = 2;
+  int32 fuel_time = 2;
   int32 fuel = 3;
 }
 

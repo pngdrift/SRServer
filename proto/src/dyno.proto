@@ -5,32 +5,32 @@ package srserver;
 option go_package = "./pb";
 
 message Dyno {
-  int64 currentTestId = 1;
-  DynoTest currentTest = 2;
-  DynoSpeed speedTest = 3;
+  int64 current_test_id = 1;
+  DynoTest current_test = 2;
+  DynoSpeed speed_test = 3;
 }
 
 message DynoSpeed {
-  int32 carId = 1;
-  int32 maxSpeed = 2;
-  repeated DynoSpeedPoint speedPoints = 3;
+  int32 car_id = 1;
+  int32 max_speed = 2;
+  repeated DynoSpeedPoint speed_points = 3;
 }
 
 message DynoSpeedPoint {
   int32 gear = 1;
-  float startSpeed = 2;
-  float endSpeed = 3;
-  float startRpm = 4;
-  float endEpm = 5;
+  float start_speed = 2;
+  float end_speed = 3;
+  float start_rpm = 4;
+  float end_epm = 5;
 }
 
 message DynoTest {
-  int32 maxRpm = 1;
-  float maxHp = 2;
-  float maxTorque = 3;
-  repeated DynoTestPoint hpPoints = 4;
-  repeated DynoTestPoint torquePoints = 5;
-  int32 carId = 6;
+  int32 max_rpm = 1;
+  float max_hp = 2;
+  float max_torque = 3;
+  repeated DynoTestPoint hp_points = 4;
+  repeated DynoTestPoint torque_points = 5;
+  int32 car_id = 6;
 }
 
 message DynoTestPoint {

@@ -7,25 +7,25 @@ import "money.proto";
 option go_package = "./pb";
 
 message AndroidBankItem {
-  string itemId = 1;
+  string item_id = 1;
   string price = 2;
 }
 
 message ExchangeItem {
-  string itemId = 1;
-  Money fromMoney = 2;
-  Money toMoney = 3;
+  string item_id = 1;
+  Money from_money = 2;
+  Money to_money = 3;
   int32 order = 4;
 }
 
 message BankItem {
-  string itemId = 1;
+  string item_id = 1;
   int32 money = 2;
   int32 gold = 3;
   int32 bonus = 4;
   int32 fuel = 5;
-  int32 lootId = 6;
-  int32 carId = 7;
+  int32 loot_id = 6;
+  int32 car_id = 7;
   string price = 8;
   bool special = 9;
   string date = 10;
@@ -35,5 +35,5 @@ message BankItem {
 
 message Bank {
   repeated BankItem items = 1;
-  repeated ExchangeItem exchangeItems = 2;
+  repeated ExchangeItem exchange_items = 2;
 }

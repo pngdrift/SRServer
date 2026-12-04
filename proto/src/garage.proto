@@ -1,12 +1,12 @@
 syntax = "proto3";
 
+package srserver;
+
 import "userCar.proto";
 
 option go_package = "./pb";
 
-package srserver;
-
 message Garage {
-    int64 currentId = 1;
-    repeated UserCar cars = 2;
+  int64 currentId = 1;
+  repeated UserCar cars = 2;
 }

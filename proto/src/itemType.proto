@@ -1,11 +1,11 @@
 syntax = "proto3";
 
-option go_package = "./pb";
-
 package srserver;
 
+option go_package = "./pb";
+
 enum ItemType {
-    HIDDEN = 0;
-    BLUEPRINT = 1;
-    TOOLS = 2;
+  HIDDEN = 0;
+  BLUEPRINT = 1;
+  TOOLS = 2;
 }

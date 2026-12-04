@@ -198,11 +198,6 @@ message BaseDifferential {
   bool drive_change = 3;
 }
 
-message LootList {
-  int32 id = 1;
-  repeated BaseLoot loots = 2;
-}
-
 message BaseLoot {
   int32 base_id = 1;
   string upgrade_type = 2;

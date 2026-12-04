@@ -2,7 +2,10 @@ syntax = "proto3";
 
 package srserver;
 
+import "carUpgrade.proto";
+import "item.proto";
 import "money.proto";
+import "userCar.proto";
 
 option go_package = "./pb";
 option java_package = "mobi.sr.common.proto.compiled";
@@ -37,4 +40,15 @@ message BankItem {
 message Bank {
   repeated BankItem items = 1;
   repeated ExchangeItem exchange_items = 2;
+}
+
+message BankPurchaseResultProto {
+  Money money = 1;
+  int32 fuel = 2;
+  repeated CarUpgrade upgrades = 3;
+  UserCar car = 4;
+  repeated Item items = 5;
+  string purchase_type = 6;
+  string purchase_id = 7;
+  float revenue = 8;
 }

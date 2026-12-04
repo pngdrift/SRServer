@@ -28,12 +28,12 @@ enum LobbyEventType {
 }
 
 message LobbyEvent {
-  optional int64 lobby_id = 1;
-  optional LobbyEventType type = 2;
-  optional Track track = 3;
-  optional int64 time = 4;
-  optional LobbyRaceResultProto result = 5;
-  optional Lobby lobby = 6;
+  int64 lobby_id = 1;
+  LobbyEventType type = 2;
+  Track track = 3;
+  int64 time = 4;
+  LobbyRaceResultProto result = 5;
+  Lobby lobby = 6;
   repeated LobbyMemberInfoProto members = 7;
 }
 
@@ -47,10 +47,10 @@ enum LobbyMemberStatus {
 }
 
 message LobbyMemberInfoProto {
-  optional UserInfo userInfo = 1;
-  optional UserCar userCar = 2;
-  optional LobbyMemberStatus status = 3;
-  optional bool host = 4;
+  UserInfo userInfo = 1;
+  UserCar userCar = 2;
+  LobbyMemberStatus status = 3;
+  bool host = 4;
 }
 
 message LobbyRaceResultProto {
@@ -58,8 +58,8 @@ message LobbyRaceResultProto {
 }
 
 message LobbyRaceResultEntryProto {
-  optional LobbyMemberInfoProto info = 1;
-  optional MemberResultProto result = 2;
+  LobbyMemberInfoProto info = 1;
+  MemberResultProto result = 2;
 }
 
 enum FinishStatus {
@@ -70,8 +70,8 @@ enum FinishStatus {
 }
 
 message MemberResultProto {
-  optional float time = 1;
-  optional FinishStatus status = 2;
+  float time = 1;
+  FinishStatus status = 2;
 }
 
 enum LobbyLogLevel {
@@ -89,8 +89,8 @@ enum LobbyLogType {
 }
 
 message LobbyLogProto {
-  optional int64 timestamp = 1;
-  optional LobbyLogLevel level = 2;
-  optional LobbyLogType type = 3;
-  optional string message = 4;
+  int64 timestamp = 1;
+  LobbyLogLevel level = 2;
+  LobbyLogType type = 3;
+  string message = 4;
 }

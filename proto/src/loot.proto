@@ -8,6 +8,6 @@ option go_package = "./pb";
 option java_package = "mobi.sr.common.proto.compiled";
 
 message LootList {
-  optional int32 id = 1;
+  int32 id = 1;
   repeated BaseLoot loot = 2;
 }

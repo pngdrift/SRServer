@@ -41,3 +41,16 @@ enum MemberRaceStatus {
   DISQUALIFICATION = 6;
   DISCONNECTED = 7;
 }
+
+message Lobby {
+  int64 id = 1;
+  repeated OnlineMember members = 2;
+  LobbyStatus status = 3;
+}
+
+enum LobbyStatus {
+  OPEN = 0;
+  CLOSED = 1;
+  PRIVATED = 2;
+  EMPTY = 3;
+}

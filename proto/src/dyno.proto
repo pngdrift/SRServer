@@ -22,7 +22,7 @@ message DynoSpeedPoint {
   float start_speed = 2;
   float end_speed = 3;
   float start_rpm = 4;
-  float end_epm = 5;
+  float end_rpm = 5;
 }
 
 message DynoTest {

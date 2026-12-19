@@ -16,12 +16,12 @@ message MailBox {
 
 message MailMessage {
   int64 id = 1;
-  string from_name = 2;
+  optional string from_name = 2;
   int64 from_uid = 3;
   int64 to_uid = 4;
   int64 time = 5;
-  string title = 6;
-  string message = 7;
+  optional string title = 6;
+  optional string message = 7;
   bool is_readed = 8;
   bool is_system = 9;
   Money money = 10;

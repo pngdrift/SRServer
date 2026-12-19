@@ -9,6 +9,8 @@ import (
 	"srserver/logic/playermanager"
 	"srserver/logic/utils"
 	pb "srserver/proto/out"
+
+	"google.golang.org/protobuf/proto"
 )
 
 func BuyCar(pack *common.Pack, client *clients.Client) {
@@ -124,44 +126,44 @@ func PaintCar(pack *common.Pack, client *clients.Client) {
 	pack.ReadProto(paintCommands)
 	for _, command := range paintCommands.Commands {
 		if len(command.GetIntArgs()) == 0 {
-			if command.Type == pb.PaintCmdType_PAINT_DISK {
+			if command.Type == pb.Command_PAINT_DISK {
 				userCar.Paint.IsDiskPainted = false
-			} else if command.Type == pb.PaintCmdType_PAINT_DISK_FRONT {
+			} else if command.Type == pb.Command_PAINT_DISK_FRONT {
 				userCar.Paint.IsDiskPaintedFront = false
 			}
 			continue
 		}
 		switch command.Type {
-		case pb.PaintCmdType_PAINT_CHASSIS:
+		case pb.Command_PAINT_CHASSIS:
 			userCar.Paint.CarColor = command.IntArgs[0]
 			buyColor(command.IntArgs[0], player)
-		case pb.PaintCmdType_PAINT_FRONT_BUMPER:
+		case pb.Command_PAINT_FRONT_BUMPER:
 			userCar.Paint.FrontBumperColor = command.IntArgs[0]
 			buyColor(command.IntArgs[0], player)
-		case pb.PaintCmdType_PAINT_CENTER_BUMPER:
+		case pb.Command_PAINT_CENTER_BUMPER:
 			userCar.Paint.CenterBumperColor = command.IntArgs[0]
 			buyColor(command.IntArgs[0], player)
-		case pb.PaintCmdType_PAINT_REAR_BUMPER:
+		case pb.Command_PAINT_REAR_BUMPER:
 			userCar.Paint.RearBumperColor = command.IntArgs[0]
 			buyColor(command.IntArgs[0], player)
-		case pb.PaintCmdType_INSTALL_TINT:
+		case pb.Command_INSTALL_TINT:
 			userCar.Paint.TintingColor = command.IntArgs[0]
 			buyColor(command.IntArgs[0], player)
-		case pb.PaintCmdType_PAINT_DISK:
+		case pb.Command_PAINT_DISK:
 			userCar.Paint.DiskColor = command.IntArgs[0]
 			userCar.Paint.IsDiskPainted = true
 			buyColor(command.IntArgs[0], player)
-		case pb.PaintCmdType_PAINT_DISK_FRONT:
+		case pb.Command_PAINT_DISK_FRONT:
 			userCar.Paint.DiskColorFront = command.IntArgs[0]
 			userCar.Paint.IsDiskPaintedFront = true
 			buyColor(command.IntArgs[0], player)
-		case pb.PaintCmdType_PAINT_RIM:
+		case pb.Command_PAINT_RIM:
 			userCar.Paint.RimColor = command.IntArgs[0]
 			buyColor(command.IntArgs[0], player)
-		case pb.PaintCmdType_PAINT_RIM_FRONT:
+		case pb.Command_PAINT_RIM_FRONT:
 			userCar.Paint.RimColorFront = command.IntArgs[0]
 			buyColor(command.IntArgs[0], player)
-		case pb.PaintCmdType_ADD_DEACL:
+		case pb.Command_ADD_DEACL:
 			baseDecal := db.FindDecal(command.IntArgs[1])
 			if baseDecal != nil {
 				userCar.Paint.Decals = append(userCar.Paint.Decals, &pb.Decal{
@@ -170,31 +172,31 @@ func PaintCar(pack *common.Pack, client *clients.Client) {
 				})
 				player.Withdraw(baseDecal.GetPrice())
 			}
-		case pb.PaintCmdType_ADD_USER_DECAL: // Not working fully in client
+		case pb.Command_ADD_USER_DECAL: // Not working fully in client
 			baseDecal := db.FindDecal(10000)
 			log.Println("ADD_USER_DECAL", command)
 			userCar.Paint.Decals = append(userCar.Paint.Decals, &pb.Decal{
 				Id:        command.IntArgs[0],
 				BaseId:    10000,
-				UserDecal: true,
-				FileName:  "testUserDecal",
+				UserDecal: proto.Bool(true),
+				FileName:  proto.String("testUserDecal"),
 			})
 			player.Withdraw(baseDecal.GetPrice())
-		case pb.PaintCmdType_REMOVE_DECAL:
+		case pb.Command_REMOVE_DECAL:
 			for i, decal := range userCar.Paint.Decals {
 				if decal.GetId() == command.IntArgs[0] {
 					userCar.Paint.Decals = append(userCar.Paint.Decals[:i], userCar.Paint.Decals[i+1:]...)
 					break
 				}
 			}
-		case pb.PaintCmdType_PAINT_DECAL:
+		case pb.Command_PAINT_DECAL:
 			for _, decal := range userCar.Paint.Decals {
 				if decal.GetId() == command.IntArgs[0] {
 					decal.Color = command.IntArgs[1]
 					break
 				}
 			}
-		case pb.PaintCmdType_UPDATE_DECAL:
+		case pb.Command_UPDATE_DECAL:
 			if len(command.FloatArgs) < 4 {
 				continue
 			}

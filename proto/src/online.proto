@@ -20,7 +20,7 @@ message OnlineMember {
   enum MemberLobbyStatus {
     JOINING = 0;
     // 1 null
-    WAITING = 2;
+    ONLINE = 2;
     OFFLINE = 3;
     READY = 4;
   }

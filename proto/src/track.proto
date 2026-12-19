@@ -2,8 +2,6 @@ syntax = "proto3";
 
 package srserver;
 
-import "base.proto";
-
 option go_package = "./pb";
 option java_package = "mobi.sr.common.proto.compiled";
 
@@ -15,7 +13,14 @@ message Track {
     float height = 4;
     float offset = 5;
   }
-  float distanse = 1;
+  enum TrackType {
+    NONE = 0;
+    ASPHALT = 1;
+    DIRT = 2;
+    DUST = 3;
+    SNOW = 4;
+  }
+  float distance = 1;
   float brake_distance = 2;
   string ground = 3;
   float ground_width = 4;

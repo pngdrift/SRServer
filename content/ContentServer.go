@@ -95,7 +95,8 @@ func (s *ContentServer) processPacket(pack *common.Pack, conn net.Conn) {
 				ErrorMessage:     proto.String(err.Error()),
 				ErrorDescription: proto.String("get_patch_file"),
 				Error:            proto.Int32(0),
-				ErrorLevel:       pb.ErrorLevel_ERROR.Enum(),
+
+				ErrorLevel: pb.GameException_ERROR.Enum(),
 			})
 		} else {
 			remainingBytes := len(data) - int(filePosition)

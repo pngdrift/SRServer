@@ -9,10 +9,10 @@ message CarControl {
   enum CarControlType {
     START_ENGINE = 0;
     STOP_ENGINE = 1;
-    SHIFT_UPS = 2;
-    SHIFT_DOWNS = 3;
+    SHIFT_UP = 2;
+    SHIFT_DOWN = 3;
     ACCELERATE = 4;
-    BRAKES = 5;
+    BRAKE = 5;
     SET_NEUTRAL = 6;
     SET_TRANSMISSON_MODE = 7;
     SET_HEATTED = 8;
@@ -55,8 +55,8 @@ message WorldEvent {
     REAR_WHEEL_BROKE = 2;
     FRONT_WHEEL_BROKE = 3;
     SHIFTS = 4;
-    SHIFTS_UP = 5;
-    SHIFTS_DOWN = 6;
+    SHIFT_UP = 5;
+    SHIFT_DOWN = 6;
     CUTOFF = 7;
     BROKEN = 8;
     SHIFT_FINISH = 9;
@@ -79,7 +79,7 @@ message WorldEvent {
   WorldEventClass event_class = 1;
   WorldEventType event_type = 2;
   float value = 3;
-  int64 car_id = 4;
+  optional int64 car_id = 4;
 }
 
 message CarStaticDataProto {

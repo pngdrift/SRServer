@@ -87,6 +87,7 @@ message CarSettings {
   int32 yellow_zone_rpm = 5;
   int32 green_zone_rpm = 6;
   int32 red_zone_rpm = 7;
+  GearSetManager gear_set_manager = 9;
 }
 
 message GearSetting {
@@ -124,7 +125,7 @@ message UpgradeSlot {
 
 message GearSetManager {
   int32 gear_set_number = 1;
-  repeated GearSet gear_sets = 2;
+  repeated GearSet gear_set = 2;
 }
 
 message GearSet {

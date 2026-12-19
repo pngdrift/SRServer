@@ -7,6 +7,8 @@ import (
 	"srserver/logic/utils"
 	pb "srserver/proto/out"
 	"strconv"
+
+	"google.golang.org/protobuf/proto"
 )
 
 func CreateEnemy(enemyPlayer *playermanager.Player) *pb.Enemy {
@@ -34,11 +36,11 @@ func CreateBotEnemy() *pb.Enemy {
 	enemy := &pb.Enemy{
 		Id: botId,
 		Info: &pb.UserInfo{
-			Name:   "Bot-" + strconv.FormatInt(botId, 16),
-			Avatar: "https://robohash.org/" + strconv.FormatInt(botId, 16),
+			Name:   proto.String("Bot-" + strconv.FormatInt(botId, 16)),
+			Avatar: proto.String("https://robohash.org/" + strconv.FormatInt(botId, 16)),
 			Id:     botId,
-			Lang:   "en",
-			Type:   pb.UserType_TESTER,
+			Lang:   proto.String("en"),
+			Type:   pb.UserInfo_TESTER,
 		},
 		Car: utils.BuildUserCar(db.Database.CarDatabase.Items[rand.Intn(len(db.Database.CarDatabase.Items))]),
 		EnemyType: &pb.EnemyType{

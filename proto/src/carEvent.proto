@@ -14,10 +14,10 @@ message CarEvent {
     EVENT = 2;
   }
   int64 online_race_id = 1;
-  CarEventType type = 2;
-  int64 timestamp = 3;
-  float time = 4;
-  CarControl control = 5;
-  // repeated CarData data = 6;
-  WorldEvent event = 7;
+  CarEventType type = 3;
+  int64 timestamp = 4;
+  float time = 5;
+  CarControl control = 6;
+  repeated CarData data = 7;
+  WorldEvent event = 8;
 }

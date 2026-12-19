@@ -6,17 +6,19 @@ import (
 	"srserver/logic/utils"
 	pb "srserver/proto/out"
 	"time"
+
+	"google.golang.org/protobuf/proto"
 )
 
 func SendSystemMail(recipient playermanager.Player, money *pb.Money) {
 	mailMessage := &pb.MailMessage{
 		Id:       utils.MakeId(),
-		FromName: "Sys",
+		FromName: proto.String("Sys"),
 		FromUid:  0,
 		ToUid:    0,
 		Time:     time.Now().UnixMilli(),
-		Title:    "ADMIN",
-		Message:  "admin",
+		Title:    proto.String("ADMIN"),
+		Message:  proto.String("admin"),
 		IsReaded: false,
 		IsSystem: true,
 		Money:    money,

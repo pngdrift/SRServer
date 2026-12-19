@@ -25,7 +25,7 @@ message Transaction {
   Money money_before = 3;
   Money money_after = 4;
   int32 method = 5;
-  string description = 6;
+  optional string description = 6;
   int64 time = 7;
 }
 

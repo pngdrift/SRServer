@@ -138,8 +138,8 @@ func CreateRace(pack *common.Pack, client *clients.Client) {
 		baseTrack = baseTracks[rand.Intn(len(baseTracks))]
 	}
 	track := utils.BuildTrack(baseTrack, player.User.World.ZoneId)
-	track.Distanse = distance
-	track.Distanse += 3.25 // Burnout zone distance
+	track.Distance = distance
+	track.Distance += 3.25 // Burnout zone distance
 
 	response := common.NewResponse(pack)
 	response.WriteProto(track)

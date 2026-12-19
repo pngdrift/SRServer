@@ -9,6 +9,8 @@ import (
 	"net/http"
 	pb "srserver/proto/out"
 	"time"
+
+	"google.golang.org/protobuf/proto"
 )
 
 func BuildUserCar(baseCar *pb.BaseCar) *pb.UserCar {
@@ -106,11 +108,11 @@ func GetDefaultUser() *pb.User {
 		FuelTime: int32(time.Now().Unix()),
 	}
 	user.Info = &pb.UserInfo{
-		Avatar: "",
+		Avatar: proto.String(""),
 		Id:     user.Id,
-		Lang:   "en",
-		Name:   "Aivaz",
-		Type:   pb.UserType_ADMIN,
+		Lang:   proto.String("en"),
+		Name:   proto.String("Aivaz"),
+		Type:   pb.UserInfo_ADMIN,
 	}
 	user.Garage = &pb.Garage{
 		CurrentId: 0,
@@ -129,9 +131,9 @@ func GetDefaultUser() *pb.User {
 			{
 				BaseId:     7,
 				Counter:    0,
-				Desc:       "Buy lol",
+				Desc:       proto.String("Buy lol"),
 				IsFinished: false,
-				Name:       "Railgun master",
+				Name:       proto.String("Railgun master"),
 				SaveTime:   10000,
 			},
 		},
@@ -146,12 +148,12 @@ func GetDefaultUser() *pb.User {
 		Mails: []*pb.MailMessage{
 			{
 				Id:       MakeId(),
-				FromName: "System",
+				FromName: proto.String("System"),
 				FromUid:  0,
 				ToUid:    0,
 				Time:     time.Now().UnixMilli(),
-				Title:    "Welcome to Street racing!",
-				Message:  "The first of its kind racing game built on a physics engine with a wide customization.",
+				Title:    proto.String("Welcome to Street racing!"),
+				Message:  proto.String("The first of its kind racing game built on a physics engine with a wide customization."),
 				IsReaded: false,
 				IsSystem: true,
 				Money: &pb.Money{
@@ -189,11 +191,11 @@ func GetBotEnemy() *pb.Enemy {
 	return &pb.Enemy{
 		Id: MakeId(),
 		Info: &pb.UserInfo{
-			Avatar: "https://v-item.ru/assets/cars/car_11.pnG",
+			Avatar: proto.String("https://v-item.ru/assets/cars/car_11.pnG"),
 			Id:     MakeId(),
-			Lang:   "RU",
-			Name:   "Bot",
-			Type:   pb.UserType_TESTER,
+			Lang:   proto.String("RU"),
+			Name:   proto.String("Bot"),
+			Type:   pb.UserInfo_TESTER,
 		},
 		Car: &pb.UserCar{
 			Id:     1,

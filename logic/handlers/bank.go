@@ -7,6 +7,8 @@ import (
 	"srserver/logic/clients"
 	pb "srserver/proto/out"
 	"time"
+
+	"google.golang.org/protobuf/proto"
 )
 
 func GetPurchaseList(pack *common.Pack, client *clients.Client) {
@@ -60,7 +62,7 @@ func LoadWallet(pack *common.Pack, client *clients.Client) {
 			MoneyBefore: &pb.Money{Gold: 200, Money: 500},
 			MoneyAfter:  &pb.Money{Gold: 300},
 			Method:      0,
-			Description: "Test",
+			Description: proto.String("Test"),
 			Time:        time.Now().UnixMilli(),
 		}},
 		BankLog: []*pb.Transaction{},

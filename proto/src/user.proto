@@ -15,6 +15,7 @@ import "money.proto";
 import "paint.proto";
 import "quest.proto";
 import "social.proto";
+import "timersAndCounters.proto";
 import "top.proto";
 import "tournament.proto";
 import "userInfo.proto";
@@ -48,22 +49,9 @@ message User {
   UserPaints paints = 22;
 }
 
-message TimersAndCounters {
-  int64 reset_time = 1;
-  int32 time_count = 2;
-  int64 time_timer = 3;
-  int32 rating_count = 4;
-  int64 rating_timer = 5;
-  int32 challenge_count = 6;
-  int64 challenge_timer = 7;
-  int32 refuel_count = 8;
-  int32 exchange_count = 9;
-  int64 exchange_timer = 10;
-}
-
 message LevelUpAward {
   int32 level = 1;
   Money money = 2;
-  Fuel fuel = 3;
+  int32 fuel = 3;
   repeated CarUpgrade upgrades = 4;
 }

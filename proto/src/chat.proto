@@ -33,7 +33,7 @@ message ChatMessage {
   int64 from_uid = 3;
   string message = 4;
   UserInfo user_info = 5;
-  int64 to_uid = 6;
+  optional int64 to_uid = 6;
   UserInfo to_user_info = 7;
-  bool registred = 8;
+  optional bool registered = 8;
 }

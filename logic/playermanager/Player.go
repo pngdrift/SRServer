@@ -92,7 +92,7 @@ func (p *Player) AddExp(exp int32) int32 {
 			Money: &pb.Money{
 				Gold: 200,
 			},
-			Fuel:     &pb.Fuel{},
+			Fuel:     0,
 			Upgrades: []*pb.CarUpgrade{},
 		}
 		p.Deposit(award.Money)

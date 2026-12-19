@@ -18,8 +18,8 @@ message Quest {
   bool is_finished = 2;
   int32 counter = 3;
   int64 save_time = 4;
-  string name = 5;
-  string desc = 6;
+  optional string name = 5;
+  optional string desc = 6;
 }
 
 message QuestAward {

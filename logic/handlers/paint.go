@@ -24,9 +24,9 @@ func SaveCurrentPaint(pack *common.Pack, client *clients.Client) {
 	paintItem := &pb.PaintItem{
 		Id:        paintId,
 		BaseCarId: userCar.BaseId,
-		Name:      "Livery #" + strconv.FormatInt(paintId, 10),
+		Name:      proto.String("Livery #" + strconv.FormatInt(paintId, 10)),
 		Paint:     userCar.Paint,
-		IsShared:  false,
+		Shared:    false,
 	}
 	player.User.Paints.Items = append(player.User.Paints.Items, paintItem)
 	player.Save()
@@ -44,7 +44,7 @@ func RenamePaintItem(pack *common.Pack, client *clients.Client) {
 	if paintItem == nil {
 		return
 	}
-	paintItem.Name = name
+	paintItem.Name = proto.String(name)
 	player.Save()
 }
 
@@ -84,7 +84,7 @@ func SharePaint(pack *common.Pack, client *clients.Client) {
 	if paintItem == nil {
 		return
 	}
-	paintItem.IsShared = true
+	paintItem.Shared = true
 	//todo store in db
 	player.Save()
 }
@@ -108,6 +108,6 @@ func UnSharePaint(pack *common.Pack, client *clients.Client) {
 	if paintItem == nil {
 		return
 	}
-	paintItem.IsShared = false
+	paintItem.Shared = false
 	player.Save()
 }

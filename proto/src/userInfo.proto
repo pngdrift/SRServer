@@ -6,18 +6,18 @@ option go_package = "./pb";
 option java_package = "mobi.sr.common.proto.compiled";
 
 message UserInfo {
-  string name = 1;
-  string avatar = 2;
+  enum UserType {
+    NULL = 0;
+    USER = 1;
+    ADMIN = 2;
+    CHAT_ADMIN = 3;
+    CHAT_MODERATOR = 4;
+    TESTER = 5;
+  }
+  optional string name = 1;
+  optional string avatar = 2;
   int64 id = 3;
-  string lang = 4;
+  optional string lang = 4;
   UserType type = 5;
-}
-
-enum UserType {
-  NULL = 0;
-  USER = 1;
-  ADMIN = 2;
-  CHAT_ADMIN = 3;
-  CHAT_MODERATOR = 4;
-  TESTER = 5;
+  optional int64 telegramm_id = 6;
 }

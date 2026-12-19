@@ -6,3 +6,6 @@
 *.exe
 
 *.log
+
+/java
+/app

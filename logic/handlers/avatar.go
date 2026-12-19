@@ -22,8 +22,8 @@ func GetAvatar(pack *common.Pack, client *clients.Client) {
 	player := playermanager.FindPlayerById(userId)
 	response := common.NewResponse(pack)
 	var url string
-	if player != nil && len(player.User.Info.Avatar) > 10 {
-		url = player.User.Info.Avatar
+	if player != nil && len(*player.User.Info.Avatar) > 10 {
+		url = *player.User.Info.Avatar
 	} else {
 		url = "https://robohash.org/" + strconv.FormatInt(userId, 16)
 	}

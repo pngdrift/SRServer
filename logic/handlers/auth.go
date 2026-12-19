@@ -41,7 +41,7 @@ func CheckBan(pack *common.Pack, client *clients.Client) {
 			ErrorMessage:     proto.String("Ban"),
 			ErrorDescription: proto.String("BANNED"),
 			Error:            proto.Int32(0),
-			ErrorLevel:       pb.ErrorLevel_INFO.Enum(),
+			ErrorLevel:       pb.GameException_INFO.Enum(),
 		})
 	}
 

@@ -3,6 +3,8 @@ package chat
 import (
 	pb "srserver/proto/out"
 	"time"
+
+	"google.golang.org/protobuf/proto"
 )
 
 var publicMessages = []*pb.ChatMessage{
@@ -12,15 +14,15 @@ var publicMessages = []*pb.ChatMessage{
 		FromUid: 0,
 		Message: "Plz not insults here",
 		UserInfo: &pb.UserInfo{
-			Name:   "System",
-			Avatar: "",
+			Name:   proto.String("System"),
+			Avatar: proto.String(""),
 			Id:     0,
-			Lang:   "",
+			Lang:   proto.String(""),
 			Type:   0,
 		},
-		ToUid:      0,
+		ToUid:      proto.Int64(0),
 		ToUserInfo: &pb.UserInfo{},
-		Registred:  false,
+		Registered: proto.Bool(false),
 	},
 }
 

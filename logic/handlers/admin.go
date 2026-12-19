@@ -61,7 +61,7 @@ func SendSystemMail(pack *common.Pack, client *clients.Client) {
 			ErrorMessage:     proto.String("uid incorrect"),
 			ErrorDescription: proto.String("test"),
 			Error:            proto.Int32(0),
-			ErrorLevel:       pb.ErrorLevel_INFO.Enum(),
+			ErrorLevel:       pb.GameException_INFO.Enum(),
 		})
 	}
 	client.Write(response.ToByteBuff())

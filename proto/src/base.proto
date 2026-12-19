@@ -2,6 +2,7 @@ syntax = "proto3";
 
 package srserver;
 
+import "driveType.proto";
 import "gradeEnum.proto";
 import "itemType.proto";
 import "money.proto";
@@ -28,8 +29,9 @@ enum BrakeType {
 message BaseECU {
   BaseUpgrade base = 1;
   repeated string classes = 2;
-  bool fuel_config = 3;
-  float rpm = 4;
+  bool antilag = 3;
+  bool fuel_config = 4;
+  float rpm = 5;
 }
 
 message BaseCamshaft {
@@ -45,6 +47,7 @@ message BaseCamshaft {
   repeated CamshaftPoint camshaft_points = 2;
   repeated CamshaftSwapPoint camshaft_swap_points = 3;
   repeated string classes = 4;
+  float rpm = 5;
 }
 
 message BaseTimingGear {
@@ -62,31 +65,32 @@ message BaseExhaust {
   float torque = 3;
   repeated ExhaustPoint exhaust_points = 4;
   repeated string classes = 5;
-  string image = 6;
+  optional string image = 6;
   int32 sound_type = 7;
 
   int32 muffler_id = 1000; // for new versions
 }
 
-// message BaseIntake {
-//     BaseUpgrade base = 1;
-//     string type = 2;
-//     float boostMultipler = 3;
-//     float startRpm = 4;
-//     string image = 5;
-//     repeated string classes = 6;
-// }
-
-// for new versions
 message BaseIntake {
   BaseUpgrade base = 1;
   string type = 2;
   float boost_multipler = 3;
   float start_rpm = 4;
-  string image = 5;
-  IntakeType charger_or_turbo = 6;
-  float end_rpm = 7;
+  optional string image = 5;
+  repeated string classes = 6;
+  float end_rpm = 7; // compatibity
 }
+
+// for new versions
+// message BaseIntake {
+//   BaseUpgrade base = 1;
+//   string type = 2;
+//   float boost_multipler = 3;
+//   float start_rpm = 4;
+//   optional string image = 5;
+//   IntakeType charger_or_turbo = 6;
+//   float end_rpm = 7;
+// }
 
 enum IntakeType {
   WG_NONE = 0;
@@ -95,12 +99,11 @@ enum IntakeType {
   WG_CHARGER = 3;
 }
 
-message EnginePoint {
-  float rpm = 1;
-  float torque = 2;
-}
-
 message BaseEngine {
+  message EnginePoint {
+    float rpm = 1;
+    float torque = 2;
+  }
   BaseUpgrade base = 1;
   float volume = 2;
   float cut_off_rpm = 3;
@@ -126,14 +129,6 @@ message BaseItem {
   int32 shop_index = 5;
 }
 
-enum TrackType {
-  NONE = 0;
-  ASPHALT = 1;
-  DIRT = 2;
-  DUST = 3;
-  SNOW = 4;
-}
-
 message BaseTrack {
   message BaseTrackBackground {
     string name = 1;
@@ -141,6 +136,13 @@ message BaseTrack {
     float width = 3;
     float height = 4;
     float offset = 5;
+  }
+  enum TrackType {
+    NONE = 0;
+    ASPHALT = 1;
+    DIRT = 2;
+    DUST = 3;
+    SNOW = 4;
   }
   int32 base_id = 1;
   string ground = 2;
@@ -180,18 +182,11 @@ message BaseChallenge {
   string image = 5;
 }
 
-enum DriveType {
-  ALL = 0;
-  FRONT = 1;
-  REAR = 2;
-  FULL = 3;
-}
-
 message BaseDifferential {
   BaseUpgrade base = 1;
   float drive_traction = 2;
-  // repeated string classes = 3;//check
-  bool drive_change = 3;
+  repeated string classes = 3;
+  bool drive_change = 4;
 }
 
 message BaseLoot {
@@ -221,7 +216,7 @@ message BaseTournament {
   Money third_place_award = 14;
   Money top_place_award = 15;
   int32 first_place_items = 16;
-  int32 seconds_place_items = 17;
+  int32 second_place_items = 17;
   int32 third_place_items = 18;
   int32 fuel_to_race = 19;
   int32 track_size = 20;
@@ -244,12 +239,11 @@ message BaseColor {
   repeated ColorItem colors = 7;
 }
 
-message GearPoint {
-  int32 gear_number = 1;
-  float gear_value = 2;
-}
-
 message BaseTransmission {
+  message GearPoint {
+    int32 gear_number = 1;
+    float gear_value = 2;
+  }
   BaseUpgrade base = 1;
   repeated GearPoint gears = 2;
   float main_gear = 3;
@@ -360,7 +354,7 @@ message BaseCar {
   float chassis_width = 1;
   float arc_radius = 2;
   float car_mass = 3;
-  float mass_clierence = 4;
+  float mass_clirence = 4;
   float mass_balance = 5;
   float clirence = 6;
   float brake_traction = 7;

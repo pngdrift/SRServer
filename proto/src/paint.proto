@@ -12,9 +12,9 @@ message UserPaints {
 message PaintItem {
   int64 id = 1;
   int32 base_car_id = 2;
-  string name = 3;
+  optional string name = 3;
   Paint paint = 4;
-  bool is_shared = 5;
+  bool shared = 5;
 }
 
 message Paint {
@@ -42,30 +42,29 @@ message PaintCommands {
 }
 
 message Command {
+  enum PaintCmdType {
+    PAINT_NONE = 0;
+    FULL_PAINT = 1;
+    PAINT_CHASSIS = 2;
+    PAINT_FRONT_BUMPER = 3;
+    PAINT_CENTER_BUMPER = 4;
+    PAINT_REAR_BUMPER = 5;
+    INSTALL_TINT = 6;
+    PAINT_DISK = 7;
+    ADD_DEACL = 8;
+    REMOVE_DECAL = 9;
+    PAINT_DECAL = 10;
+    UPDATE_DECAL = 11;
+    PAINT_RIM = 12;
+    ADD_USER_DECAL = 13;
+    PAINT_DISK_FRONT = 14;
+    PAINT_RIM_FRONT = 15;
+  }
   PaintCmdType type = 1;
   repeated int32 int_args = 2;
   repeated float float_args = 3;
   bytes data = 4;
   repeated string str_args = 5;
-}
-
-enum PaintCmdType {
-  PAINT_NONE = 0;
-  FULL_PAINT = 1;
-  PAINT_CHASSIS = 2;
-  PAINT_FRONT_BUMPER = 3;
-  PAINT_CENTER_BUMPER = 4;
-  PAINT_REAR_BUMPER = 5;
-  INSTALL_TINT = 6;
-  PAINT_DISK = 7;
-  ADD_DEACL = 8;
-  REMOVE_DECAL = 9;
-  PAINT_DECAL = 10;
-  UPDATE_DECAL = 11;
-  PAINT_RIM = 12;
-  ADD_USER_DECAL = 13;
-  PAINT_DISK_FRONT = 14;
-  PAINT_RIM_FRONT = 15;
 }
 
 message Decal {
@@ -76,6 +75,6 @@ message Decal {
   float x = 5;
   float y = 6;
   float rotation = 7;
-  bool user_decal = 8;
-  string file_name = 9;
+  optional bool user_decal = 8;
+  optional string file_name = 9;
 }
